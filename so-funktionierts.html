@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>So funktioniert Rezeptly</title>
+<meta name="description" content="Vier kurze Videos, jedes unter einer halben Minute. Fang einfach mit dem an, was dich gerade interessiert. Die Stimme in den Videos ist mit KI erzeugt.">
+<link rel="canonical" href="https://rezeptly.app/so-funktionierts.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rezeptly">
+<meta property="og:title" content="So funktioniert Rezeptly">
+<meta property="og:description" content="Vier kurze Videos, jedes unter einer halben Minute. Fang einfach mit dem an, was dich gerade interessiert. Die Stimme in den Videos ist mit KI erzeugt.">
+<meta property="og:url" content="https://rezeptly.app/so-funktionierts.html">
+<meta name="theme-color" content="#F4FAF3">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/site.css?v=2571564b20">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="index.html"><img class="logo" src="assets/logo-128.png" width="38" height="38" alt=""><b>Rezeptly</b></a>
+<nav class="site-nav" aria-label="Hauptmenü"><a href="index.html">Startseite</a><a href="support.html">Hilfe</a></nav>
+</div></header>
+<main class="band intro"><div class="wrap">
+<p class="eyebrow">So funktioniert Rezeptly · <span id="intro-count">Kapitel 1 von 4</span></p>
+<h1 id="intro-title">Wo finde ich was?</h1>
+<video id="intro-video" src="assets/einfuehrung-1-ueberblick.mp4?v=4bb494ecc9" poster="assets/einfuehrung-1-ueberblick.jpg?v=4bb494ecc9" width="720" height="1280" controls playsinline preload="metadata" aria-label="Wo finde ich was?, mit Untertiteln"></video>
+<p class="ai-note">Die Stimme in den Videos ist mit KI erzeugt.</p>
+<a id="intro-next" class="btn btn-primary" href="#hinzufuegen">Weiter: Rezepte hinzufügen ›</a>
+<nav class="intro-tabs" aria-label="Kapitel"><a href="#ueberblick" data-chapter="ueberblick" aria-label="Kapitel 1: Wo finde ich was?" aria-current="true">1</a><a href="#hinzufuegen" data-chapter="hinzufuegen" aria-label="Kapitel 2: Rezepte hinzufügen" aria-current="false">2</a><a href="#plan" data-chapter="plan" aria-label="Kapitel 3: Wochenplan und Einkauf" aria-current="false">3</a><a href="#familie" data-chapter="familie" aria-label="Kapitel 4: Gemeinsam mit der Familie" aria-current="false">4</a></nav>
+</div></main>
+<script>
+(function () {
+  var chapters = [{"key":"ueberblick","video":"einfuehrung-1-ueberblick","title":"Wo finde ich was?","v":"4bb494ecc9"},{"key":"hinzufuegen","video":"einfuehrung-2-hinzufuegen","title":"Rezepte hinzufügen","v":"f2bebd21da"},{"key":"plan","video":"einfuehrung-3-plan","title":"Wochenplan und Einkauf","v":"0fb17ed08f"},{"key":"familie","video":"einfuehrung-4-familie","title":"Gemeinsam mit der Familie","v":"dac7f9dd49"}];
+  var video = document.getElementById('intro-video');
+  var next = document.getElementById('intro-next');
+  var tabs = document.querySelectorAll('[data-chapter]');
+  var title = document.getElementById('intro-title');
+  var count = document.getElementById('intro-count');
+  function show() {
+    var key = location.hash.slice(1);
+    var i = 0;
+    for (var j = 0; j < chapters.length; j++) if (chapters[j].key === key) i = j;
+    var ch = chapters[i];
+    if (video.getAttribute('data-key') !== ch.key) {
+      video.setAttribute('data-key', ch.key);
+      video.src = 'assets/' + ch.video + '.mp4?v=' + ch.v;
+      video.poster = 'assets/' + ch.video + '.jpg?v=' + ch.v;
+      video.setAttribute('aria-label', ch.title + ', mit Untertiteln');
+    }
+    title.textContent = ch.title;
+    count.textContent = 'Kapitel ' + (i + 1) + ' von ' + chapters.length;
+    document.title = ch.title + ' – Rezeptly';
+    for (var k = 0; k < tabs.length; k++) tabs[k].setAttribute('aria-current', tabs[k].getAttribute('data-chapter') === ch.key ? 'true' : 'false');
+    var after = chapters[i + 1];
+    next.hidden = !after;
+    if (after) { next.href = '#' + after.key; next.textContent = 'Weiter: ' + after.title + ' ›'; }
+  }
+  window.addEventListener('hashchange', function () { show(); var p = video.play(); if (p) p.catch(function () {}); });
+  show();
+})();
+</script>
+<footer class="site-footer"><div class="wrap">
+<span>Rezeptly · <a href="mailto:support@rezeptly.app">support@rezeptly.app</a></span>
+<nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a><a href="support.html">Hilfe und Kontakt</a></nav>
+</div></footer>
+</body>
+</html>

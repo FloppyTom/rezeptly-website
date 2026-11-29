@@ -161,6 +161,17 @@ article.doc p { margin: 0 0 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .chapters span { padding: 6px 12px; border-radius: 999px; background: var(--basil-soft); color: var(--basil-ink); font-weight: 700; font-size: 15px; }
 .ai-note { font-size: 14px; color: var(--muted); }
 
+/* Einführungsvideos (E-152): im Popup der App, daher schmal und ohne viel drumherum */
+section.band.intro, main.band.intro { padding: 16px 0 32px; }
+.intro .wrap { max-width: 560px; display: flex; flex-direction: column; gap: 12px; align-items: center; text-align: center; }
+.intro .eyebrow { font-size: 14px; font-weight: 700; color: var(--muted); margin: 0; }
+.intro h1 { font-size: clamp(22px, 5.5vw, 32px); }
+.intro-tabs { display: flex; justify-content: center; gap: 10px; }
+.intro-tabs a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; background: var(--surface); border: 1.5px solid var(--control); color: var(--basil); font-weight: 800; font-size: 17px; text-decoration: none; }
+.intro-tabs a[aria-current="true"] { background: var(--basil); border-color: var(--basil); color: var(--on-basil); }
+.intro video { display: block; height: min(calc(100vh - 250px), 711px); min-height: 320px; max-width: 100%; aspect-ratio: 9 / 16; width: auto; border-radius: 22px; background: var(--basil); box-shadow: 0 16px 40px rgba(23, 48, 31, .25); }
+.intro .btn[hidden] { display: none; }
+
 @media (max-width: 860px) {
   .tour .wrap { grid-template-columns: 1fr; gap: 28px; justify-items: center; }
   .tour video { width: min(300px, 80vw); }
